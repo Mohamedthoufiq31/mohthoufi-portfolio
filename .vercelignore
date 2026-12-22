@@ -1,0 +1,8 @@
+.github/
+.lighthouseci/
+docs/
+playwright-report/
+test-results/
+coverage/
+unit.xml
+.env*

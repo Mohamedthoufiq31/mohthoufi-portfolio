@@ -1,0 +1,10 @@
+# moh.thoufi.me
+
+1. Confirm the repository owner from the connected GitHub repository. If the portfolio is hosted under the supplied Mohamedthoufiq31 account, the Pages CNAME target is mohamedthoufiq31.github.io. For organization Pages use the organization login. Never include a scheme, path or repository name in the CNAME target.
+2. Verify thoufi.me under the owner's GitHub Settings → Pages → Add a domain. For an organization use organization settings. Add the exact TXT name and value GitHub supplies at your DNS provider. The label typically starts with _github-pages-challenge-OWNER. Avoid appending the zone twice. Check with `dig TXT _github-pages-challenge-OWNER.thoufi.me +short` after substituting the login. Select Verify and retain the record.
+3. Under repository Settings → Pages enter moh.thoufi.me as Custom domain and save before pointing traffic. public/CNAME is copied to dist as an additional record of intent. A custom Actions deployment still needs the repository setting.
+4. Check existing DNS records and preserve their values for rollback. With authorization, create a DNS-only CNAME at host moh targeting mohamedthoufiq31.github.io for that account. Use the provider's default TTL. A CNAME cannot coexist with other records at the same label. Resolve any existing service conflict before switching. Avoid wildcard records.
+5. Check `dig @1.1.1.1 moh.thoufi.me CNAME +short` and repeat with another resolver. Check GitHub's domain validation. DNS caches can take up to 24 hours or longer to expire. If stale, compare authoritative answers with public resolvers and check the zone delegation.
+6. Wait for GitHub to issue a certificate. Check any restrictive CAA policy allows letsencrypt.org and disable proxying during validation. If issuance stalls after propagation, recheck the domain setting and GitHub Pages status. Enable Enforce HTTPS when available. Verify `curl -I https://moh.thoufi.me/` and the HTTP redirect, then check the certificate hostname in a browser.
+
+Remove the DNS pointing record before disabling Pages or disconnecting this domain to avoid a dangling alias.

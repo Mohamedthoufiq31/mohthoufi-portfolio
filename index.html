@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="preload" as="image" href="/mohamed.jpg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/front.css" />
+    <link rel="stylesheet" href="/src/loading.css" />
+    <title>Mohamed Thoufiq K | Cloud &amp; DevOps Engineer</title>
+    <meta
+      name="description"
+      content="Explore Mohamed Thoufiq K’s AWS infrastructure, DevOps automation and site reliability projects, interactive architectures and engineering journey."
+    />
+    <link rel="canonical" href="https://moh.thoufi.me/" />
+    <link rel="icon" href="/favicon.svg" />
+    <meta
+      property="og:title"
+      content="Mohamed Thoufiq K | Cloud &amp; DevOps Engineer"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://moh.thoufi.me/" />
+    <meta property="og:image" content="https://moh.thoufi.me/social.png" />
+    <meta
+      property="og:description"
+      content="AWS projects, infrastructure diagrams and AI-powered SRE exploration."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="boot" hidden aria-hidden="true">
+      <svg
+        viewBox="0 0 400 120"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <g id="traces">
+          <path d="M30 26h46l31 31h40M10 68h137M54 104h34l25-25h34" />
+          <circle cx="30" cy="26" r="4" />
+          <circle cx="10" cy="68" r="4" />
+          <circle cx="54" cy="104" r="4" />
+          <path
+            class="signal"
+            d="M30 26h46l31 31h40M10 68h137M54 104h34l25-25h34"
+          />
+        </g>
+        <use href="#traces" transform="translate(400 0) scale(-1 1)" />
+        <path
+          class="boot-cloud"
+          d="M170 100a33 33 0 0 1-8-65 40 40 0 0 1 77 10 28 28 0 0 1-4 55Z"
+        />
+        <path class="boot-prompt" d="m181 49 14 13-14 13m22 0h17" />
+      </svg>
+      <strong>THOUFIQ</strong>
+      <div class="boot-stages">
+        <span>Build</span><span>Test</span><span>Deploy</span>
+      </div>
+    </div>
+    <script>
+      // Keep the pre-rendered page accessible even if the app bundle fails.
+      if (
+        !location.hash &&
+        performance.getEntriesByType("navigation")[0]?.type !==
+          "back_forward" &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        const boot = document.querySelector(".boot");
+        boot.hidden = false;
+        boot.dataset.start = performance.now();
+        const controller = new AbortController();
+        function dismiss() {
+          boot.hidden = true;
+          controller.abort();
+        }
+        for (const event of ["pointerdown", "keydown", "scroll", "pagehide"])
+          window.addEventListener(event, dismiss, {
+            signal: controller.signal,
+          });
+        setTimeout(dismiss, 3500);
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+.boot {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--bg);
+  transition:
+    opacity 320ms ease,
+    visibility 320ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boot:not([hidden]) {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+  }
+}
+.boot.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+.boot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(var(--dot) 1px, transparent 1px) center / 18px 18px,
+    radial-gradient(
+      ellipse closest-side,
+      color-mix(in srgb, var(--mint) 9%, transparent),
+      transparent
+    );
+  mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
+  z-index: -1;
+}
+.boot svg {
+  width: min(85vw, 420px);
+  color: color-mix(in srgb, var(--mint) 34%, var(--line));
+  stroke-width: 1.5;
+}
+.boot-cloud {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.boot-prompt,
+.signal {
+  stroke: var(--mint);
+}
+.boot-prompt {
+  stroke-width: 6;
+  stroke-dasharray: 44;
+  animation: type-prompt 600ms ease-out;
+}
+@keyframes type-prompt {
+  from {
+    stroke-dashoffset: 44;
+  }
+}
+.signal {
+  stroke-dasharray: 18 145;
+  stroke-width: 3;
+  animation: transmit 1s linear infinite;
+}
+@keyframes transmit {
+  to {
+    stroke-dashoffset: -163;
+  }
+}
+.boot strong {
+  margin: 12px 0 26px;
+  font:
+    400 44px/1 Jersey,
+    monospace;
+  letter-spacing: 2px;
+}
+.boot-stages {
+  --gap: clamp(32px, 8vw, 52px);
+  display: flex;
+  font: 550 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.boot-stages span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mint);
+  animation: stage-ready 300ms 150ms backwards;
+}
+.boot-stages span:nth-child(2) {
+  animation-delay: 500ms;
+}
+.boot-stages span:last-child {
+  animation-delay: 850ms;
+}
+.boot-stages span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 50%;
+}
+.boot-stages span + span {
+  margin-left: var(--gap);
+  position: relative;
+}
+.boot-stages span + span::after {
+  content: "";
+  position: absolute;
+  right: calc(100% + 11px);
+  height: 1px;
+  width: calc(var(--gap) - 20px);
+  background: currentColor;
+}
+@keyframes stage-ready {
+  from {
+    color: var(--quiet);
+    opacity: 0.55;
+  }
+}

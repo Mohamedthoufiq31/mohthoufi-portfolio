@@ -1,0 +1,9 @@
+# Release to GitHub Pages
+
+1. Complete the README content review. Confirm the exact GitHub owner and repository. Use a repository with Pages access. If starting from the ZIP, extract it including .github and initialize Git with main as the default branch. Commit the source including package-lock.json. Leave dist and node_modules out.
+2. Configure the confirmed repository as origin. Review `git remote -v` and confirm the destination before pushing main. Do not overwrite existing history. Use a pull request for an existing repository.
+3. In Settings → Actions → General, allow the official GitHub actions used in both workflows. Keep the default token read-only. In Settings → Pages → Build and deployment, choose GitHub Actions. Restrict the github-pages environment to main under Settings → Environments. Add reviewers where available.
+4. Follow [DNS setup](DNS_SETUP.md) to verify ownership and configure the domain. Workflows use the root path. A repository subpath will not resolve absolute asset URLs.
+5. Run CI manually to register the quality check. Under Settings → Rules → Rulesets create an active branch ruleset targeting main. Require pull requests, the successful CI quality check (select the exact check name GitHub recorded) and an up-to-date branch. Block force pushes and deletion. Require review of workflow changes by a trusted maintainer when available.
+6. Merge a reviewed change. Inspect both Actions runs. Deploy checks the current branch tip before publishing and records the Pages URL in the environment. If the first push preceded Pages setup, rerun Deploy after enabling Pages while the commit is still current.
+7. Check the HTTPS site, deployed commit in Actions, navigation and PDF. Verify social links from a signed-out window. Record any measurements against the deployed URL separately from local reports.
