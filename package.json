@@ -2,7 +2,15 @@
   "name": "portfolio",
   "version": "1.0.0",
   "description": "",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
+    "workflows:sync": "node scripts/workflows.mjs",
+    "workflows:check": "node scripts/workflows.mjs --check",
+    "pretest": "npm run workflows:check",
+    "predev": "npm run workflows:sync",
+    "prebuild": "npm run workflows:sync",
     "test": "vitest run src",
     "dev": "vite",
     "build": "node scripts/build.mjs",

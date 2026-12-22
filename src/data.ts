@@ -4,7 +4,7 @@ export const profile = {
   name: "Mohamed Thoufiq K",
   role: "Cloud & DevOps Engineer",
   location: "Tamil Nadu, India",
-  domain: "moh.thoufi.me",
+  domain: "mohthoufi.me",
   email: "",
   github,
   repositories,

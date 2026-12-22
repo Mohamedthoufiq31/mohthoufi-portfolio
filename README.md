@@ -1,6 +1,6 @@
 # Mohamed Thoufiq K · Cloud & DevOps Engineer
 
-[Production target](https://moh.thoufi.me) · [CI](.github/workflows/ci.yml) · [Deploy](.github/workflows/deploy.yml)
+[Production target](https://mohthoufi.me) · [CI](.github/workflows/ci.yml) · [Deploy](.github/workflows/deploy.yml)
 
 ![Portfolio preview](docs/preview.png)
 
@@ -45,13 +45,20 @@ npm run preview
 
 Use `npx prettier --write .` to reformat. Vitest checks command behavior and diagram coverage. Playwright runs against dist at four viewport widths. Lighthouse CI checks a local production build. Review the generated HTML reports before release.
 
+## Workflow previews
+
+The source files live in .github/workflows. After edits run `npm run workflows:sync` and commit public/ci.yml.txt and public/deploy.yml.txt alongside the workflows. Builds and development startup synchronize available sources automatically. The existing CI test step runs `npm run workflows:check` before unit tests to catch drift. Review changes for sensitive values before publishing. The script checks common credential patterns and never interpolates Actions expressions.
+
+Vercel excludes .github and serves the committed copies at /ci.yml.txt and /deploy.yml.txt. If both source and preview are absent, the build warns and skips that preview.
+
 ## Delivery
 
 ```mermaid
 flowchart LR
   Commit --> GitHub --> Actions --> Checks
   Checks --> Build --> Playwright --> Lighthouse --> Artifact
-  Artifact --> Pages --> Domain[moh.thoufi.me]
+  Artifact --> Pages
+  GitHub --> Vercel --> Domain[mohthoufi.me]
 ```
 
 CI runs for main pushes, pull requests to main and manual dispatch. Deploy calls the same checks on main pushes and publishes only its own tested artifact. See [architecture](docs/ARCHITECTURE.md), [branch protection and Pages](docs/DEPLOYMENT.md) and [DNS and HTTPS](docs/DNS_SETUP.md).
